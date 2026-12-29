@@ -1,5 +1,5 @@
 window.BENCHMARK_DATA = {
-  "lastUpdate": 1798539784016,
+  "lastUpdate": 1798540099819,
   "repoUrl": "https://github.com/Nerzal/gocloak",
   "entries": {
     "Benchmark": [
@@ -15507,6 +15507,318 @@ window.BENCHMARK_DATA = {
             "value": 127,
             "unit": "allocs/op",
             "extra": "834 times\n2 procs"
+          }
+        ]
+      },
+      {
+        "commit": {
+          "author": {
+            "email": "49699333+dependabot[bot]@users.noreply.github.com",
+            "name": "dependabot[bot]",
+            "username": "dependabot[bot]"
+          },
+          "committer": {
+            "email": "noreply@github.com",
+            "name": "GitHub",
+            "username": "web-flow"
+          },
+          "distinct": true,
+          "id": "24efe81788689de2dedfe5ed26733d79283b2182",
+          "message": "Bump golang.org/x/crypto from 0.59.0 to 0.62.0 (#553)\n\nBumps [golang.org/x/crypto](https://github.com/golang/crypto) from 0.59.0 to 0.62.0.\n- [Commits](https://github.com/golang/crypto/compare/v0.59.0...v0.62.0)\n\n---\nupdated-dependencies:\n- dependency-name: golang.org/x/crypto\n  dependency-version: 0.62.0\n  dependency-type: direct:production\n  update-type: version-update:semver-minor\n...\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+          "timestamp": "2026-12-29T11:25:12+01:00",
+          "tree_id": "5c09968d6e9d781e9e464db73e355460c994be2f",
+          "url": "https://github.com/Nerzal/gocloak/commit/24efe81788689de2dedfe5ed26733d79283b2182"
+        },
+        "date": 1798540098875,
+        "tool": "go",
+        "benches": [
+          {
+            "name": "BenchmarkLogin",
+            "value": 27001886,
+            "unit": "ns/op\t   84428 B/op\t     164 allocs/op",
+            "extra": "44 times"
+          },
+          {
+            "name": "BenchmarkLogin - ns/op",
+            "value": 27001886,
+            "unit": "ns/op",
+            "extra": "44 times"
+          },
+          {
+            "name": "BenchmarkLogin - B/op",
+            "value": 84428,
+            "unit": "B/op",
+            "extra": "44 times"
+          },
+          {
+            "name": "BenchmarkLogin - allocs/op",
+            "value": 164,
+            "unit": "allocs/op",
+            "extra": "44 times"
+          },
+          {
+            "name": "BenchmarkLogin",
+            "value": 28049784,
+            "unit": "ns/op\t   91650 B/op\t     162 allocs/op",
+            "extra": "43 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkLogin - ns/op",
+            "value": 28049784,
+            "unit": "ns/op",
+            "extra": "43 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkLogin - B/op",
+            "value": 91650,
+            "unit": "B/op",
+            "extra": "43 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkLogin - allocs/op",
+            "value": 162,
+            "unit": "allocs/op",
+            "extra": "43 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroups",
+            "value": 1795963,
+            "unit": "ns/op\t   37359 B/op\t     119 allocs/op",
+            "extra": "745 times"
+          },
+          {
+            "name": "BenchmarkGetGroups - ns/op",
+            "value": 1795963,
+            "unit": "ns/op",
+            "extra": "745 times"
+          },
+          {
+            "name": "BenchmarkGetGroups - B/op",
+            "value": 37359,
+            "unit": "B/op",
+            "extra": "745 times"
+          },
+          {
+            "name": "BenchmarkGetGroups - allocs/op",
+            "value": 119,
+            "unit": "allocs/op",
+            "extra": "745 times"
+          },
+          {
+            "name": "BenchmarkGetGroups",
+            "value": 1395912,
+            "unit": "ns/op\t   36499 B/op\t     119 allocs/op",
+            "extra": "858 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroups - ns/op",
+            "value": 1395912,
+            "unit": "ns/op",
+            "extra": "858 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroups - B/op",
+            "value": 36499,
+            "unit": "B/op",
+            "extra": "858 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroups - allocs/op",
+            "value": 119,
+            "unit": "allocs/op",
+            "extra": "858 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull",
+            "value": 1316992,
+            "unit": "ns/op\t   42584 B/op\t     129 allocs/op",
+            "extra": "908 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - ns/op",
+            "value": 1316992,
+            "unit": "ns/op",
+            "extra": "908 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - B/op",
+            "value": 42584,
+            "unit": "B/op",
+            "extra": "908 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - allocs/op",
+            "value": 129,
+            "unit": "allocs/op",
+            "extra": "908 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull",
+            "value": 1289708,
+            "unit": "ns/op\t   41971 B/op\t     129 allocs/op",
+            "extra": "914 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - ns/op",
+            "value": 1289708,
+            "unit": "ns/op",
+            "extra": "914 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - B/op",
+            "value": 41971,
+            "unit": "B/op",
+            "extra": "914 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsFull - allocs/op",
+            "value": 129,
+            "unit": "allocs/op",
+            "extra": "914 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief",
+            "value": 1212814,
+            "unit": "ns/op\t   41011 B/op\t     128 allocs/op",
+            "extra": "892 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - ns/op",
+            "value": 1212814,
+            "unit": "ns/op",
+            "extra": "892 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - B/op",
+            "value": 41011,
+            "unit": "B/op",
+            "extra": "892 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - allocs/op",
+            "value": 128,
+            "unit": "allocs/op",
+            "extra": "892 times"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief",
+            "value": 1111424,
+            "unit": "ns/op\t   43280 B/op\t     129 allocs/op",
+            "extra": "1156 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - ns/op",
+            "value": 1111424,
+            "unit": "ns/op",
+            "extra": "1156 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - B/op",
+            "value": 43280,
+            "unit": "B/op",
+            "extra": "1156 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupsBrief - allocs/op",
+            "value": 129,
+            "unit": "allocs/op",
+            "extra": "1156 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroup",
+            "value": 1276948,
+            "unit": "ns/op\t   40965 B/op\t     131 allocs/op",
+            "extra": "843 times"
+          },
+          {
+            "name": "BenchmarkGetGroup - ns/op",
+            "value": 1276948,
+            "unit": "ns/op",
+            "extra": "843 times"
+          },
+          {
+            "name": "BenchmarkGetGroup - B/op",
+            "value": 40965,
+            "unit": "B/op",
+            "extra": "843 times"
+          },
+          {
+            "name": "BenchmarkGetGroup - allocs/op",
+            "value": 131,
+            "unit": "allocs/op",
+            "extra": "843 times"
+          },
+          {
+            "name": "BenchmarkGetGroup",
+            "value": 1219983,
+            "unit": "ns/op\t   40400 B/op\t     130 allocs/op",
+            "extra": "1012 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroup - ns/op",
+            "value": 1219983,
+            "unit": "ns/op",
+            "extra": "1012 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroup - B/op",
+            "value": 40400,
+            "unit": "B/op",
+            "extra": "1012 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroup - allocs/op",
+            "value": 130,
+            "unit": "allocs/op",
+            "extra": "1012 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath",
+            "value": 976906,
+            "unit": "ns/op\t   41081 B/op\t     127 allocs/op",
+            "extra": "1162 times"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - ns/op",
+            "value": 976906,
+            "unit": "ns/op",
+            "extra": "1162 times"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - B/op",
+            "value": 41081,
+            "unit": "B/op",
+            "extra": "1162 times"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - allocs/op",
+            "value": 127,
+            "unit": "allocs/op",
+            "extra": "1162 times"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath",
+            "value": 1027436,
+            "unit": "ns/op\t   40940 B/op\t     127 allocs/op",
+            "extra": "1201 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - ns/op",
+            "value": 1027436,
+            "unit": "ns/op",
+            "extra": "1201 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - B/op",
+            "value": 40940,
+            "unit": "B/op",
+            "extra": "1201 times\n2 procs"
+          },
+          {
+            "name": "BenchmarkGetGroupByPath - allocs/op",
+            "value": 127,
+            "unit": "allocs/op",
+            "extra": "1201 times\n2 procs"
           }
         ]
       }
