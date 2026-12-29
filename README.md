@@ -11,7 +11,7 @@ clients, verifies tokens, and manages realms, users, groups, roles, clients, ide
 authorization resources. It is based on [go-keycloak](https://github.com/PhilippHeuer/go-keycloak).
 
 gocloak needs Go 1.27 or newer and supports current Keycloak releases. CI runs the integration tests against
-Keycloak 26.8.2 and the nightly build.
+Keycloak 26.8.4 and the nightly build.
 
 Questions go to the [issue tracker](https://github.com/Nerzal/gocloak/issues) or to
 [#gocloak](https://gophers.slack.com/app_redirect?channel=gocloak) on the
