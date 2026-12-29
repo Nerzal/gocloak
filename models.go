@@ -78,7 +78,7 @@ func (s *EnforcedString) UnmarshalJSON(data []byte) error {
 	if len(data) == 0 {
 		return errors.New("EnforcedString: empty JSON value")
 	}
-	if data[0] != '"' {
+	if !bytes.HasPrefix(data, []byte{'"'}) {
 		*s = EnforcedString(data)
 		return nil
 	}

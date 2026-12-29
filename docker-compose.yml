@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        KEYCLOAK_VERSION: ${KEYCLOAK_VERSION:-26.8.2}
+        KEYCLOAK_VERSION: ${KEYCLOAK_VERSION:-26.8.4}
     ports:
       - "8080:8080"
       - "9000:9000"
