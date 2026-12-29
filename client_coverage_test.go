@@ -433,6 +433,7 @@ func Test_TokenExchange(t *testing.T) {
 // impersonate permission via the realm-wide users management permissions, so it does not run in parallel.
 func Test_DirectNakedImpersonationTokenExchange(t *testing.T) {
 	client, cfg, token := coverageSetup(t)
+	skipSinceKeycloak27(t, client)
 	ctx := context.Background()
 	SetUpTestUser(t, client)
 	clientID := GetRandomName("impersonation-client")
