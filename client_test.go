@@ -2683,6 +2683,9 @@ func Test_GetChildGroups(t *testing.T) {
 	)
 	require.NoError(t, err, "GetChildGroups failed")
 	require.Len(t, childGroups, len(childGroupIDs))
+	for _, childGroup := range childGroups {
+		require.Equal(t, groupID, gocloak.PString(childGroup.ParentID))
+	}
 }
 
 func Test_GetGroupMembers(t *testing.T) {

@@ -325,6 +325,7 @@ type Group struct {
 	ID          *string             `json:"id,omitempty"`
 	Name        *string             `json:"name,omitempty"`
 	Path        *string             `json:"path,omitempty"`
+	ParentID    *string             `json:"parentId,omitempty"`
 	SubGroups   []Group             `json:"subGroups,omitzero"`
 	Attributes  map[string][]string `json:"attributes,omitzero"`
 	Access      map[string]bool     `json:"access,omitzero"`
