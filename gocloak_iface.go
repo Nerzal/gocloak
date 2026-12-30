@@ -135,7 +135,7 @@ type GoCloakIface interface {
 	// LoginClientTokenExchange exchanges the presented access token for a token of the requesting client
 	// (standard token exchange, enabled per client via "standard.token.exchange.enabled").
 	// targetClient is sent as audience only when set; userID (requested_subject) is only supported by the
-	// legacy token exchange v1 preview feature.
+	// legacy token exchange v1 preview feature, which Keycloak 27 removes; leave it empty there.
 	// See https://www.keycloak.org/securing-apps/token-exchange
 	// Input: ctx [context.Context], clientID [string], token [string] subject access token, clientSecret [string],
 	// realm [string], targetClient [string] optional audience, userID [string] optional subject. Output: [*JWT], [error].
@@ -145,6 +145,9 @@ type GoCloakIface interface {
 	// in Keycloak 26.2+ rejects requests without subject_token.
 	// Input: ctx [context.Context], clientID [string], clientSecret [string], realm [string], userID [string].
 	// Output: [*JWT] token of the impersonated user, [error] if the exchange fails.
+	//
+	// Deprecated: Keycloak 27 removes the legacy token exchange v1. Standard token exchange cannot switch users, so
+	// there is no replacement.
 	DirectNakedImpersonationTokenExchange(ctx context.Context, clientID, clientSecret, realm, userID string) (*JWT, error)
 	// LoginClientSignedJWT logs in clientID [string] with a client assertion signed by key [any] using signedMethod
 	// [jwt.SigningMethod]. A nil expiresAt [*jwt.NumericDate] defaults to now + 30 seconds.
@@ -212,6 +215,9 @@ type GoCloakIface interface {
 	// CreateClientRepresentation registers a new client via the default client registration endpoint.
 	// Input: ctx [context.Context], token [string] initial access or bearer token, realm [string], newClient [Client].
 	// Output: [*Client] registered client, [error] if the call fails.
+	//
+	// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.CreateClient], which needs
+	// an admin token with client permissions instead of an initial or registration access token.
 	CreateClientRepresentation(ctx context.Context, token, realm string, newClient Client) (*Client, error)
 	// CreateClientRole creates a new role for a client.
 	// Input: ctx [context.Context], token [string] admin token, realm [string], idOfClient [string], role [Role].
@@ -243,6 +249,9 @@ type GoCloakIface interface {
 	// Input: ctx [context.Context], accessToken [string] registration token, realm [string],
 	// updatedClient [Client] (ID required; addressed by ClientID).
 	// Output: [*Client] updated client, [error] if the ID is missing or the call fails.
+	//
+	// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.UpdateClient], which needs
+	// an admin token with client permissions instead of an initial or registration access token.
 	UpdateClientRepresentation(ctx context.Context, accessToken, realm string, updatedClient Client) (*Client, error)
 	// UpdateClientManagementPermissions updates the management permissions of the given client.
 	// Input: ctx [context.Context], accessToken [string] admin token, realm [string], idOfClient [string],
@@ -277,6 +286,9 @@ type GoCloakIface interface {
 	// DeleteClientRepresentation deletes the given client via the default client registration endpoint.
 	// Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 	// Output: [error] if the call fails.
+	//
+	// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.DeleteClient], which needs
+	// an admin token with client permissions instead of an initial or registration access token.
 	DeleteClientRepresentation(ctx context.Context, accessToken, realm, clientID string) error
 	// DeleteClientRole deletes the given client role.
 	// Input: ctx [context.Context], token [string] admin token, realm [string], idOfClient [string], roleName [string].
@@ -298,10 +310,16 @@ type GoCloakIface interface {
 	// GetClientRepresentation fetches a client via the default client registration endpoint.
 	// Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 	// Output: [*Client] client, [error] if the call fails.
+	//
+	// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.GetClient], which needs
+	// an admin token with client permissions instead of an initial or registration access token.
 	GetClientRepresentation(ctx context.Context, accessToken, realm, clientID string) (*Client, error)
 	// GetAdapterConfiguration fetches the installation adapter configuration of a client.
 	// Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 	// Output: [*AdapterConfiguration] adapter configuration, [error] if the call fails.
+	//
+	// Deprecated: Keycloak 27 removes the install client registration provider. The admin endpoint
+	// clients/{id}/installation/providers/keycloak-oidc-keycloak-json returns the same configuration.
 	GetAdapterConfiguration(ctx context.Context, accessToken, realm, clientID string) (*AdapterConfiguration, error)
 	// GetClientsDefaultScopes returns the default client scopes of the given client.
 	// Input: ctx [context.Context], token [string] admin token, realm [string], idOfClient [string].

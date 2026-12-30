@@ -177,6 +177,20 @@ func requireAPIErrorCode(t *testing.T, err error, code int) {
 	require.Equal(t, code, apiErr.Code, apiErr.Message)
 }
 
+// skipSinceKeycloak27 skips tests of endpoints that Keycloak 27 removed. Nightly builds report version 999.0.0-SNAPSHOT.
+// Input: t [*testing.T], client [*gocloak.GoCloak]. Output: none.
+func skipSinceKeycloak27(t *testing.T, client *gocloak.GoCloak) {
+	t.Helper()
+	version, err := client.GetServerVersion(context.Background(), GetAdminToken(t, client).AccessToken)
+	require.NoError(t, err, "GetServerVersion failed")
+	majorVersion, _, _ := strings.Cut(version, ".")
+	major, err := strconv.Atoi(majorVersion)
+	require.NoError(t, err, "unexpected server version %q", version)
+	if major >= 27 {
+		t.Skipf("removed in Keycloak 27, server is %s", version)
+	}
+}
+
 func GetRandomNameP(name string) *string {
 	r := GetRandomName(name)
 	return &r
@@ -2377,6 +2391,7 @@ func Test_CreateListGetUpdateDeleteClientRepresentation(t *testing.T) {
 	t.Parallel()
 	cfg := GetConfig(t)
 	client := NewClientWithDebug(t)
+	skipSinceKeycloak27(t, client)
 	token := GetClientToken(t, client)
 	testClient := gocloak.Client{
 		ClientID: GetRandomNameP("gocloak-client-secret-client-id-"),
@@ -2458,6 +2473,7 @@ func Test_GetAdapterConfigurationForClientRepresentation(t *testing.T) {
 	t.Parallel()
 	cfg := GetConfig(t)
 	client := NewClientWithDebug(t)
+	skipSinceKeycloak27(t, client)
 	token := GetClientToken(t, client)
 	testClient := gocloak.Client{
 		ClientID: GetRandomNameP("gocloak-client-secret-client-id-"),

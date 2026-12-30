@@ -1117,7 +1117,7 @@ func (g *GoCloak) LoginClient(ctx context.Context, clientID, clientSecret, realm
 // LoginClientTokenExchange exchanges the presented access token for a token of the requesting client
 // (standard token exchange, enabled per client via "standard.token.exchange.enabled").
 // targetClient is sent as audience only when set; userID (requested_subject) is only supported by the
-// legacy token exchange v1 preview feature.
+// legacy token exchange v1 preview feature, which Keycloak 27 removes; leave it empty there.
 // See https://www.keycloak.org/securing-apps/token-exchange
 // Input: ctx [context.Context], clientID [string], token [string] subject access token, clientSecret [string],
 // realm [string], targetClient [string] optional audience, userID [string] optional subject. Output: [*JWT], [error].
@@ -1144,6 +1144,9 @@ func (g *GoCloak) LoginClientTokenExchange(ctx context.Context, clientID, token,
 // in Keycloak 26.2+ rejects requests without subject_token.
 // Input: ctx [context.Context], clientID [string], clientSecret [string], realm [string], userID [string].
 // Output: [*JWT] token of the impersonated user, [error] if the exchange fails.
+//
+// Deprecated: Keycloak 27 removes the legacy token exchange v1. Standard token exchange cannot switch users, so
+// there is no replacement.
 func (g *GoCloak) DirectNakedImpersonationTokenExchange(ctx context.Context, clientID, clientSecret, realm, userID string) (*JWT, error) {
 	tokenOptions := TokenOptions{ //nolint:gosec // URN constants, not credentials
 		ClientID:           clientID,
@@ -1401,6 +1404,9 @@ func (g *GoCloak) CreateClient(ctx context.Context, accessToken, realm string, n
 // CreateClientRepresentation registers a new client via the default client registration endpoint.
 // Input: ctx [context.Context], token [string] initial access or bearer token, realm [string], newClient [Client].
 // Output: [*Client] registered client, [error] if the call fails.
+//
+// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.CreateClient], which needs
+// an admin token with client permissions instead of an initial or registration access token.
 func (g *GoCloak) CreateClientRepresentation(ctx context.Context, token, realm string, newClient Client) (*Client, error) {
 	const errMessage = "could not create client representation"
 
@@ -1488,6 +1494,9 @@ func (g *GoCloak) UpdateClient(ctx context.Context, token, realm string, updated
 // Input: ctx [context.Context], accessToken [string] registration token, realm [string],
 // updatedClient [Client] (ID required; addressed by ClientID).
 // Output: [*Client] updated client, [error] if the ID is missing or the call fails.
+//
+// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.UpdateClient], which needs
+// an admin token with client permissions instead of an initial or registration access token.
 func (g *GoCloak) UpdateClientRepresentation(ctx context.Context, accessToken, realm string, updatedClient Client) (*Client, error) {
 	const errMessage = "could not update client representation"
 
@@ -1584,6 +1593,9 @@ func (g *GoCloak) DeleteComponent(ctx context.Context, token, realm, componentID
 // DeleteClientRepresentation deletes the given client via the default client registration endpoint.
 // Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 // Output: [error] if the call fails.
+//
+// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.DeleteClient], which needs
+// an admin token with client permissions instead of an initial or registration access token.
 func (g *GoCloak) DeleteClientRepresentation(ctx context.Context, accessToken, realm, clientID string) error {
 	const errMessage = "could not delete client representation"
 
@@ -1630,6 +1642,9 @@ func (g *GoCloak) GetClient(ctx context.Context, token, realm, idOfClient string
 // GetClientRepresentation fetches a client via the default client registration endpoint.
 // Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 // Output: [*Client] client, [error] if the call fails.
+//
+// Deprecated: Keycloak 27 removes the default client registration provider. Use [GoCloak.GetClient], which needs
+// an admin token with client permissions instead of an initial or registration access token.
 func (g *GoCloak) GetClientRepresentation(ctx context.Context, accessToken, realm, clientID string) (*Client, error) {
 	const errMessage = "could not get client representation"
 
@@ -1639,6 +1654,9 @@ func (g *GoCloak) GetClientRepresentation(ctx context.Context, accessToken, real
 // GetAdapterConfiguration fetches the installation adapter configuration of a client.
 // Input: ctx [context.Context], accessToken [string] registration token, realm [string], clientID [string].
 // Output: [*AdapterConfiguration] adapter configuration, [error] if the call fails.
+//
+// Deprecated: Keycloak 27 removes the install client registration provider. The admin endpoint
+// clients/{id}/installation/providers/keycloak-oidc-keycloak-json returns the same configuration.
 func (g *GoCloak) GetAdapterConfiguration(ctx context.Context, accessToken, realm, clientID string) (*AdapterConfiguration, error) {
 	const errMessage = "could not get adapter configuration"
 
